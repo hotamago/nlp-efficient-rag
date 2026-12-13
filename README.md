@@ -1,5 +1,23 @@
 # Efficient RAG: Nén ngữ cảnh & Truy hồi hiệu quả cho hỏi đáp với LLM
 
+> **In English.** A benchmark of context compression and efficient retrieval for retrieval-augmented
+> generation, built for the NLP course IT4772 at Hanoi University of Science and Technology. On
+> NQ-Open multi-document QA (500 questions x 20 Wikipedia passages, gold passage at position 1, 10
+> or 20; reader Qwen2.5-7B-Instruct-AWQ on vLLM), it compares sentence pruners (Provence,
+> OpenProvence), token pruners (LongLLMLingua, LLMLingua-2), document reranking, and soft compression
+> (PISCO and a self-trained encode-once compressor on Qwen2.5-1.5B with LoRA), plus retrieval with
+> BM25S, dense embeddings, int8/binary quantization and HNSW.
+>
+> Main findings: Provence cuts the context from 2,875 to 621 tokens (4.6x) and LongLLMLingua to 670
+> tokens (4.3x) with no statistically significant accuracy loss at any gold position; Provence
+> compresses 3x faster. A modern 7B reader is barely "lost in the middle" (5.8-point spread versus
+> 21.6 reported for GPT-3.5), so compression no longer raises accuracy there, but with a 1.5B
+> reader Provence adds 7.5 points. Soft compression trades a large accuracy drop for 18x-72x
+> compression, and the self-trained compressor did not pass its go/no-go gate. The compression
+> pipeline also runs on CPU with any OpenAI-compatible reader API. A Gradio demo
+> highlights which sentences each compressor keeps. The rest of this README, the report and the
+> slides are in Vietnamese; the code is in English.
+
 BTL môn **IT4772 – Xử lý ngôn ngữ tự nhiên** (GV: Lê Thanh Hương).
 Đề tài 13: *Efficient LLM/RAG: Token Compression, Context Compression và Efficient Retrieval*.
 Dạng: **lập trình** (phần mềm + demo + báo cáo dạng bài báo).
